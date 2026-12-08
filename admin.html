@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Customizer Panel</title>
+<style>
+:root{--bg:#f5f8ff;--card:#fff;--bd:#e1e8f5;--v:#2563eb;--tx:#0f172a;--mu:#64748b;--g:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:60px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--bd)}
+.hd{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd b{font-size:18px;color:#1d4ed8}
+.wrap{max-width:960px;margin:18px auto;padding:0 16px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:0 8px 24px -14px rgba(37,99,235,.2);margin-bottom:16px}
+h2{font-size:17px;font-weight:800;margin-bottom:12px;color:#1e3a8a}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;color:#334155}
+input,textarea{width:100%;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:14px;font-family:inherit;background:#fff;color:var(--tx)}
+input:focus,textarea:focus{outline:none;border-color:var(--v);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.btn.sec{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.msg{margin-top:10px;font-size:13.5px;font-weight:700}
+.ok{color:#15803d}.err{color:#dc2626}
+.mono{font-family:monospace;font-size:12px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <b>Admin Customizer Panel</b>
+    <div class="row">
+      <a href="index.html" target="_blank" class="btn sec" style="text-decoration:none;padding:8px 14px;font-size:13px">সাইট দেখুন ↗</a>
+      <button id="logoutBtn" class="btn sec" style="display:none;padding:8px 14px;font-size:13px">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="loginCard">
+  <div class="box" style="max-width:440px;margin:24px auto">
+    <h2>Admin Login</h2>
+    <p style="font-size:12.5px;color:var(--mu);margin-bottom:14px">Authorized UID: <span class="mono">eHqSO7bJNsSNFPB7YnV82S1MRo02</span></p>
+    <form id="loginForm">
+      <div style="margin-bottom:12px"><label>Email</label><input id="email" type="email" required placeholder="admin@example.com"></div>
+      <div style="margin-bottom:14px"><label>Password</label><input id="password" type="password" required placeholder="••••••••"></div>
+      <button type="submit" class="btn" style="width:100%">Login</button>
+    </form>
+    <div id="loginMsg" class="msg err"></div>
+  </div>
+</div>
+
+<div class="wrap" id="panelCard" style="display:none">
+  <div class="box row">
+    <div>
+      <div style="font-weight:800;color:#15803d">✓ Admin Verified</div>
+      <div class="mono" id="uidText"></div>
+    </div>
+    <button id="saveBtn" class="btn">সব পরিবর্তন সেভ করুন</button>
+  </div>
+  <div id="saveMsg" class="msg" style="margin-bottom:12px"></div>
+
+  <div class="box">
+    <h2>১. ব্র্যান্ডিং, হেডিং ও ফর্ম লেবেল</h2>
+    <div class="grid2">
+      <div><label>Website Name</label><input id="websiteName" type="text"></div>
+      <div><label>Section Heading</label><input id="sectionHeading" type="text"></div>
+      <div><label>Service Badge Text</label><input id="badgeText" type="text"></div>
+      <div><label>Input Field Label</label><input id="inputLabel" type="text"></div>
+      <div><label>Input Placeholder</label><input id="inputPlaceholder" type="text"></div>
+      <div><label>App Section Heading</label><input id="appSectionTitle" type="text"></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>২. সাপোর্ট ও লিংকসমূহ</h2>
+    <div class="grid2">
+      <div><label>Support Title</label><input id="supportTitle" type="text"></div>
+      <div><label>Support Hours</label><input id="supportHours" type="text"></div>
+      <div><label>Main Support Link</label><input id="supportLink" type="text"></div>
+      <div><label>App Download URL</label><input id="appDownloadUrl" type="text"></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>৩. ছবি / ব্যানার / লোগো</h2>
+    <div class="grid2">
+      <div><label>Logo Image</label><input id="logoUrl" type="text"></div>
+      <div><label>Popup Image</label><input id="popupImageUrl" type="text"></div>
+      <div><label>Banner 1</label><input id="banner1Url" type="text"></div>
+      <div><label>Banner 2</label><input id="banner2Url" type="text"></div>
+      <div><label>Banner 3</label><input id="banner3Url" type="text"></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>৪. পপআপ, নোটিশ ও সতর্কতা</h2>
+    <div class="grid2">
+      <div><label>Popup Text</label><textarea id="popupText" rows="3"></textarea></div>
+      <div><label>Notice Text</label><textarea id="noticeText" rows="3"></textarea></div>
+      <div><label>Warning Text</label><textarea id="warningText" rows="2"></textarea></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0">৫. সার্ভিস কার্ড, প্যাকেজ, কুইক লিংক ও রুলস (JSON)</h2>
+      <button type="button" id="jsonToFormBtn" class="btn sec">JSON থেকে ফর্মে আনুন</button>
+    </div>
+    <textarea id="jsonEditor" rows="16" style="font-family:monospace;font-size:12px"></textarea>
+  </div>
+
+  <div class="box">
+    <h2>৬. দ্রুত কনটেন্ট ম্যানেজার — বাটনে চাপ দিয়ে যোগ করুন</h2>
+    <p style="font-size:13px;color:var(--mu);margin:-4px 0 14px">এখান থেকে সার্ভিস, প্যাকেজ, পেমেন্ট অপশন, কুইক লিংক ও নিয়ম যোগ করা যাবে। প্রতিটি পরিবর্তন JSON-এও দেখা যাবে; শেষে “সব পরিবর্তন সেভ করুন” চাপুন।</p>
+    <div class="grid2">
+      <div>
+        <label>নতুন সার্ভিসের নাম</label><input id="newServiceTitle" placeholder="যেমন: Premium Service">
+        <label style="margin-top:8px">সার্ভিস ছবির URL / ফাইলের নাম</label><input id="newServiceImg" placeholder="service-7.jpg">
+        <button type="button" id="addServiceBtn" class="btn" style="margin-top:10px;width:100%">＋ সার্ভিস যোগ করুন</button>
+      </div>
+      <div>
+        <label>যে সার্ভিসে প্যাকেজ যোগ হবে (ক্রমিক নম্বর)</label><input id="packageServiceIndex" type="number" min="1" placeholder="যেমন: 1">
+        <label style="margin-top:8px">প্যাকেজের নাম</label><input id="newPackageName" placeholder="যেমন: 100 Points">
+        <label style="margin-top:8px">দাম (BDT)</label><input id="newPackagePrice" type="number" min="0" placeholder="যেমন: 150">
+        <button type="button" id="addPackageBtn" class="btn" style="margin-top:10px;width:100%">＋ প্যাকেজ যোগ করুন</button>
+      </div>
+      <div>
+        <label>নতুন পেমেন্ট অপশনের নাম</label><input id="newPaymentName" placeholder="যেমন: Mobile Banking">
+        <label style="margin-top:8px">পেমেন্ট ছবির URL / ফাইলের নাম</label><input id="newPaymentImg" placeholder="payment.jpg">
+        <button type="button" id="addPaymentBtn" class="btn" style="margin-top:10px;width:100%">＋ পেমেন্ট অপশন যোগ করুন</button>
+      </div>
+      <div>
+        <label>নতুন কুইক লিংকের নাম</label><input id="newQuickLabel" placeholder="যেমন: Facebook Page">
+        <label style="margin-top:8px">লিংক URL</label><input id="newQuickUrl" placeholder="https://example.com">
+        <button type="button" id="addQuickBtn" class="btn" style="margin-top:10px;width:100%">＋ কুইক লিংক যোগ করুন</button>
+      </div>
+      <div>
+        <label>নতুন নিয়ম / নোটিশ</label><input id="newRuleText" placeholder="নতুন নিয়ম লিখুন">
+        <button type="button" id="addRuleBtn" class="btn" style="margin-top:10px;width:100%">＋ নিয়ম যোগ করুন</button>
+      </div>
+    </div>
+    <div id="managerMsg" class="msg"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const FIXED_ADMIN_UID = "eHqSO7bJNsSNFPB7YnV82S1MRo02";
+const firebaseConfig = {
+  apiKey: "AIzaSyBOlzlEXNDb2RnUpN1zV5afkLifHEUfEmQ",
+  authDomain: "bdt879.firebaseapp.com",
+  databaseURL: "https://bdt879-default-rtdb.firebaseio.com",
+  projectId: "bdt879",
+  storageBucket: "bdt879.firebasestorage.app",
+  messagingSenderId: "357687869003",
+  appId: "1:357687869003:web:bc426d2805115bdc6757ce",
+  measurementId: "G-1VJQTQ9K1B"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const $ = id => document.getElementById(id);
+
+const DEFAULT_DATA = {
+  websiteName: "Digital Service Store",
+  sectionHeading: "FEATURED SERVICES",
+  badgeText: "দ্রুত ডেলিভারি",
+  inputLabel: "আপনার আইডি বা অ্যাকাউন্ট নম্বর দিন",
+  inputPlaceholder: "এখানে আইডি বা নম্বর লিখুন",
+  logoUrl: "logo.jpg",
+  banner1Url: "banner-1.jpg",
+  banner2Url: "banner-2.jpg",
+  banner3Url: "banner-3.jpg",
+  popupImageUrl: "notice.jpg",
+  popupText: "সবকিছু অ্যাডমিন প্যানেল থেকে কাস্টমাইজ ও সেভ করতে পারবেন।",
+  noticeText: "যেকোনো অর্ডার-সংক্রান্ত সমস্যার জন্য সাপোর্টে মেসেজ দিন।",
+  warningText: "সঠিক তথ্য দিয়ে অর্ডার করুন; ভুল তথ্যের জন্য কর্তৃপক্ষ দায়ী নয়।",
+  supportTitle: "HelpLine",
+  supportHours: "সকাল ৮টা থেকে রাত ১২টা",
+  supportLink: "#",
+  quickLinks: [
+    { label: "Channel", url: "#" },
+    { label: "Community", url: "#" },
+    { label: "Updates", url: "#" }
+  ],
+  appSectionTitle: "DOWNLOAD OUR MOBILE APP",
+  appDownloadUrl: "#",
+  paymentOptions: [
+    { name: "Wallet Pay", img: "wallet.jpg" },
+    { name: "Instant Pay", img: "instant.jpg" }
+  ],
+  rules: [
+    "সঠিক আইডি বা নম্বর লিখে অর্ডার সাবমিট করুন।",
+    "অর্ডার সম্পন্ন হতে সাধারণত কয়েক মিনিট সময় লাগতে পারে।",
+    "যেকোনো সহায়তার জন্য নির্ধারিত সাপোর্ট চ্যানেলে যোগাযোগ করুন।"
+  ],
+  cards: [
+    {
+      id: "svc-1",
+      title: "Service Pack 01",
+      img: "service-1.jpg",
+      packages: [
+        { name: "Starter Plan", price: 50 },
+        { name: "Standard Plan", price: 120 },
+        { name: "Pro Plan", price: 250 },
+        { name: "Ultimate Plan", price: 500 }
+      ]
+    },
+    {
+      id: "svc-2",
+      title: "Service Pack 02",
+      img: "service-2.jpg",
+      packages: [
+        { name: "Basic Unit", price: 30 },
+        { name: "Plus Unit", price: 85 }
+      ]
+    },
+    {
+      id: "svc-3",
+      title: "Service Pack 03",
+      img: "service-3.jpg",
+      packages: [
+        { name: "7-Day Pass", price: 150 },
+        { name: "30-Day Pass", price: 650 }
+      ]
+    },
+    {
+      id: "svc-4",
+      title: "Service Pack 04",
+      img: "service-4.jpg",
+      packages: [
+        { name: "Lite Pack A", price: 40 },
+        { name: "Lite Pack B", price: 95 }
+      ]
+    },
+    {
+      id: "svc-5",
+      title: "Service Pack 05",
+      img: "service-5.jpg",
+      packages: [
+        { name: "Tier 1", price: 110 },
+        { name: "Tier 2", price: 220 }
+      ]
+    },
+    {
+      id: "svc-6",
+      title: "Service Pack 06",
+      img: "service-6.jpg",
+      packages: [
+        { name: "Standard Access", price: 140 },
+        { name: "Extended Access", price: 420 }
+      ]
+    }
+  ]
+};
+
+const fields = ["websiteName","sectionHeading","badgeText","inputLabel","inputPlaceholder","appSectionTitle","supportTitle","supportHours","supportLink","appDownloadUrl","logoUrl","popupImageUrl","banner1Url","banner2Url","banner3Url","popupText","noticeText","warningText"];
+let currentData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+function fillForm(d) {
+  currentData = Object.assign({}, DEFAULT_DATA, d || {});
+  fields.forEach(k => { if ($(k)) $(k).value = currentData[k] || ""; });
+  $("jsonEditor").value = JSON.stringify(currentData, null, 2);
+}
+
+function collectData() {
+  let obj = {};
+  try { obj = JSON.parse($("jsonEditor").value); } catch (_) { obj = JSON.parse(JSON.stringify(currentData)); }
+  fields.forEach(k => { if ($(k)) obj[k] = $(k).value; });
+  return obj;
+}
+
+function readEditorData() {
+  const parsed = JSON.parse($("jsonEditor").value || "{}");
+  ["websiteName","sectionHeading","badgeText","inputLabel","inputPlaceholder","appSectionTitle","supportTitle","supportHours","supportLink","appDownloadUrl","logoUrl","popupImageUrl","banner1Url","banner2Url","banner3Url","popupText","noticeText","warningText"].forEach(k => {
+    if ($(k)) parsed[k] = $(k).value;
+  });
+  return parsed;
+}
+function writeEditorData(data) {
+  $("jsonEditor").value = JSON.stringify(data, null, 2);
+  $("managerMsg").className = "msg ok";
+  $("managerMsg").textContent = "যোগ করা হয়েছে। পরিবর্তন স্থায়ী করতে উপরের সেভ বাটনে চাপুন।";
+}
+function mutateEditor(fn) {
+  try {
+    const data = readEditorData();
+    fn(data);
+    writeEditorData(data);
+  } catch (err) {
+    $("managerMsg").className = "msg err";
+    $("managerMsg").textContent = "JSON ঠিক নেই: " + err.message;
+  }
+}
+$("addServiceBtn").onclick = () => {
+  const title = $("newServiceTitle").value.trim();
+  if (!title) { $("managerMsg").textContent = "সার্ভিসের নাম লিখুন।"; return; }
+  mutateEditor(d => {
+    if (!Array.isArray(d.cards)) d.cards = [];
+    d.cards.push({ id: "service-" + Date.now(), title, img: $("newServiceImg").value.trim() || "service-1.jpg", packages: [] });
+  });
+  $("newServiceTitle").value = ""; $("newServiceImg").value = "";
+};
+$("addPackageBtn").onclick = () => {
+  const name = $("newPackageName").value.trim();
+  const price = Number($("newPackagePrice").value);
+  const index = Number($("packageServiceIndex").value) - 1;
+  if (!name || $("newPackagePrice").value === "" || !Number.isFinite(price) || price < 0) {
+    $("managerMsg").className = "msg err"; $("managerMsg").textContent = "প্যাকেজের নাম ও সঠিক দাম দিন।"; return;
+  }
+  mutateEditor(d => {
+    if (!Array.isArray(d.cards) || !d.cards[index]) throw new Error("সার্ভিসের ক্রমিক নম্বর সঠিক নয়।");
+    if (!Array.isArray(d.cards[index].packages)) d.cards[index].packages = [];
+    d.cards[index].packages.push({ name, price });
+  });
+  $("newPackageName").value = ""; $("newPackagePrice").value = "";
+};
+$("addPaymentBtn").onclick = () => {
+  const name = $("newPaymentName").value.trim();
+  if (!name) { $("managerMsg").textContent = "পেমেন্ট অপশনের নাম লিখুন।"; return; }
+  mutateEditor(d => { if (!Array.isArray(d.paymentOptions)) d.paymentOptions = []; d.paymentOptions.push({ name, img: $("newPaymentImg").value.trim() }); });
+  $("newPaymentName").value = ""; $("newPaymentImg").value = "";
+};
+$("addQuickBtn").onclick = () => {
+  const label = $("newQuickLabel").value.trim(), url = $("newQuickUrl").value.trim();
+  if (!label || !url) { $("managerMsg").textContent = "লিংকের নাম ও URL দুটোই দিন।"; return; }
+  mutateEditor(d => { if (!Array.isArray(d.quickLinks)) d.quickLinks = []; d.quickLinks.push({ label, url }); });
+  $("newQuickLabel").value = ""; $("newQuickUrl").value = "";
+};
+$("addRuleBtn").onclick = () => {
+  const value = $("newRuleText").value.trim();
+  if (!value) { $("managerMsg").textContent = "নিয়ম লিখুন।"; return; }
+  mutateEditor(d => { if (!Array.isArray(d.rules)) d.rules = []; d.rules.push(value); });
+  $("newRuleText").value = "";
+};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    $("loginCard").style.display = "block";
+    $("panelCard").style.display = "none";
+    $("logoutBtn").style.display = "none";
+    return;
+  }
+  if (user.uid !== FIXED_ADMIN_UID) {
+    $("loginMsg").textContent = "এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।";
+    await signOut(auth);
+    return;
+  }
+  try {
+    const adm = await get(ref(db, "admins/" + user.uid));
+    if (!adm.exists() || adm.val() !== true) {
+      $("loginMsg").textContent = "Database-এ /admins/" + user.uid + " = true সেট করা নেই।";
+      await signOut(auth);
+      return;
+    }
+    $("loginCard").style.display = "none";
+    $("panelCard").style.display = "block";
+    $("logoutBtn").style.display = "inline-flex";
+    $("uidText").textContent = "UID: " + user.uid;
+    const snap = await get(ref(db, "siteContent"));
+    fillForm(snap.exists() ? snap.val() : DEFAULT_DATA);
+  } catch (err) {
+    $("loginMsg").textContent = "ত্রুটি: " + err.message;
+  }
+});
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  $("loginMsg").textContent = "লগইন হচ্ছে...";
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+    $("loginMsg").textContent = "";
+  } catch (err) {
+    $("loginMsg").textContent = "লগইন ব্যর্থ: " + err.message;
+  }
+};
+
+$("logoutBtn").onclick = () => signOut(auth);
+
+$("jsonToFormBtn").onclick = () => {
+  try {
+    fillForm(JSON.parse($("jsonEditor").value));
+    $("saveMsg").className = "msg ok";
+    $("saveMsg").textContent = "JSON থেকে ফর্ম আপডেট হয়েছে। সেভ বাটনে ক্লিক করুন।";
+  } catch (err) {
+    $("saveMsg").className = "msg err";
+    $("saveMsg").textContent = "JSON ফরম্যাট সঠিক নয়: " + err.message;
+  }
+};
+
+$("saveBtn").onclick = async () => {
+  try {
+    const payload = collectData();
+    await set(ref(db, "siteContent"), payload);
+    fillForm(payload);
+    $("saveMsg").className = "msg ok";
+    $("saveMsg").textContent = "সফলভাবে Firebase-এ সেভ হয়েছে! সাইটে সাথে সাথে আপডেট হবে।";
+  } catch (err) {
+    $("saveMsg").className = "msg err";
+    $("saveMsg").textContent = "সেভ করতে সমস্যা হয়েছে: " + err.message;
+  }
+};
+</script>
+</body>
+</html>

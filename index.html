@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title id="pageTitle">Digital Service Store</title>
+<style>
+:root{--bg:#f5f8ff;--card:#fff;--bd:#e1e8f5;--v:#2563eb;--v2:#3b82f6;--gold:#93c5fd;--tx:#0f172a;--mu:#666b85;--g:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#2563eb #f0f5ff}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f0f5ff}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b82f6,#1d4ed8);border-radius:99px}
+body{font-family:Inter,"Noto Sans Bengali",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(600px 400px at 90% -5%,rgba(37,99,235,.12),transparent 70%),radial-gradient(500px 500px at -10% 45%,rgba(96,165,250,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.f{width:1em;height:1em;fill:currentColor;stroke:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+.ph{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e8f0fe}
+.thumb.ph{background:#e8f0fe}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:#ffffff;border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:inline-flex;align-items:center;height:44px;max-width:165px}
+.logo img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.hr{display:flex;align-items:center;gap:12px}
+.wallet{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:99px;background:var(--g);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 18px -6px rgba(37,99,235,.6)}
+.wallet svg{font-size:19px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 6px 14px -4px rgba(37,99,235,.5);cursor:pointer;transition:.2s}
+.avatar:hover{transform:scale(1.05)}
+.avatar .av-inner{width:100%;height:100%;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;color:#2563eb;overflow:hidden}
+.avatar .av-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar .av-inner svg{width:21px;height:21px;stroke-width:2.2}
+
+/* hero */
+.hero{margin-top:18px;position:relative;border-radius:26px;overflow:hidden;border:1.5px solid #1e293b;box-shadow:0 4px 0 #1e293b,0 16px 36px -12px rgba(17,24,39,.28);user-select:none;touch-action:pan-y;background:#050d24;cursor:grab}
+.hero:active{cursor:grabbing}
+.track{display:flex;width:100%;will-change:transform}
+.slide{flex:0 0 100%;width:100%;min-width:100%;position:relative;aspect-ratio:2/1;min-height:160px;overflow:hidden;background:#050d24}
+.slide img{pointer-events:none;user-select:none;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px;z-index:10;pointer-events:none}
+.dots i{width:16px;height:5px;border-radius:6px;background:rgba(255,255,255,.45);cursor:pointer;pointer-events:auto;transition:all .4s cubic-bezier(.2,1,.3,1)}
+.dots i.on{width:36px;background:#fff;box-shadow:0 2px 10px rgba(37,99,235,.85)}
+
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.q{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:16px;background:#fff;color:var(--tx);border:1px solid var(--bd);box-shadow:0 2px 8px rgba(20,40,90,.05);text-align:center;transition:.2s}
+.q:hover{border-color:#93c5fd;box-shadow:0 6px 16px -8px rgba(37,99,235,.5)}
+.q .ic{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:15px;flex-shrink:0}
+.q b{font-size:12.5px;font-weight:600;white-space:nowrap}
+
+/* section */
+.sec{display:flex;align-items:center;gap:12px;margin:34px 0 16px}
+.sec:before{content:"";width:5px;height:28px;border-radius:5px;background:linear-gradient(var(--gold),var(--v))}
+.sec h2{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.sec h2 em{font-style:normal;background:linear-gradient(90deg,#3b82f6,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{position:relative;border-radius:20px;overflow:hidden;background:#fff;border:1.8px solid #111827;box-shadow:0 5px 0 #111827,0 10px 20px -3px rgba(17,24,39,.26);transition:.25s cubic-bezier(.2,1,.3,1);cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 0 #111827,0 18px 28px -4px rgba(17,24,39,.36)}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 #111827}
+.thumb{aspect-ratio:1/1}
+.card p{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:8px 6px;font-size:11.5px;font-weight:700;color:#111827;text-align:center;text-transform:uppercase;letter-spacing:.2px}
+
+/* download */
+.dl{position:relative;overflow:hidden;margin-top:24px;padding:30px 20px 32px;border-radius:28px;text-align:center;background:linear-gradient(135deg,#3b82f6,#1d4ed8 55%,#1e3a8a);box-shadow:0 22px 44px -22px rgba(29,78,216,.8)}
+.dl>*{position:relative;z-index:1}
+.dl .pi{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin:0 auto 12px;font-size:24px;color:#fff}
+.dl h3{font-size:17px;font-weight:800;letter-spacing:.4px;color:#fff;margin-bottom:16px}
+.play{color:#fff;display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 16px;border-radius:14px;background:#000;border:1.5px solid #8d8d95;text-align:left;transition:.25s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:30px;height:34px}
+.play small{display:block;color:#fff;font-size:10px;font-weight:500;letter-spacing:.6px}
+.play b{display:block;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.6px;line-height:1.05}
+
+/* footer */
+footer{margin-top:34px;padding:30px 0 150px;border-top:1px solid var(--bd)}
+footer h2{margin:30px 0 12px;font-size:26px;font-weight:800;letter-spacing:-.6px}
+.help{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}
+.help .ti{width:46px;height:46px;border-radius:50%;background:#0a8fd6;color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.help b{display:flex;align-items:center;gap:6px;font-size:16px}
+.help p{margin-top:2px;color:var(--mu);font-size:14px;display:flex;align-items:center;gap:5px}
+.help .go{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:var(--v);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.notes{display:grid;gap:10px;margin-top:22px}
+.note{display:flex;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--bd)}
+.note .ni{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#e8f0ff;color:var(--v);flex-shrink:0}
+.note b{font-size:14px}
+.note p{margin-top:3px;font-size:13.5px;line-height:1.8;color:var(--mu)}
+.warn2{background:#fff8eb;border-color:#fde7b8}
+.warn2 .ni{background:#fde9bd;color:#b45309}
+.warn2 b{color:#92400e}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--bd);text-align:center;color:var(--mu);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--bd);font-size:13px;font-weight:600}
+.chips svg{font-size:16px;color:var(--v)}
+
+/* floating support */
+.fab{position:fixed;right:16px;bottom:90px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:env(safe-area-inset-bottom);pointer-events:none}
+.fb{pointer-events:auto}
+.menu{display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(14px) scale(.9);transform-origin:bottom right;pointer-events:none;transition:.28s}
+.fab.open .menu{opacity:1;transform:none;pointer-events:auto}
+.menu a{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:99px;background:#fff;border:1px solid var(--bd);box-shadow:0 8px 20px rgba(20,40,90,.15);font-size:13px;font-weight:600}
+.menu a span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff}
+.fb{position:relative;width:60px;height:60px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:26px;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 6px rgba(37,99,235,.18),0 0 0 14px rgba(37,99,235,.08),0 14px 26px -8px rgba(37,99,235,.8)}
+.fb .x,.fab.open .fb .h{display:none}
+.fab.open .fb .x{display:block}
+
+/* bottom nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 20px),520px);height:68px;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);border-radius:24px;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border:1px solid var(--bd);box-shadow:0 10px 28px rgba(20,40,100,.16)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mu);font-size:10.5px;font-weight:600;position:relative}
+.nav a svg{font-size:23px}
+.nav a.on{color:var(--v)}
+.nav a.on:after{content:"";position:absolute;top:5px;width:18px;height:3px;border-radius:3px;background:var(--v)}
+.nav a.add{justify-content:flex-end;padding-bottom:9px}
+.nav a.add i{position:absolute;top:-22px;width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 10px 22px -4px rgba(37,99,235,.8)}
+.nav a.add i svg{font-size:26px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,1fr)}.slide{aspect-ratio:2.1/1}.nav{display:none!important}.fab{right:max(16px,calc(50% - 480px));bottom:24px}footer{padding-bottom:50px}}
+
+/* popup */
+.pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px 20px 46px;background:rgba(10,22,55,.55);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+.pop.show{opacity:1;pointer-events:auto}
+.pbox{position:relative;width:min(100%,460px);background:#fff;border-radius:26px;box-shadow:0 30px 80px -10px rgba(0,0,0,.55)}
+.pimg{aspect-ratio:1.85/1;border-radius:26px 26px 0 0}
+.pbody{padding:18px 14px 46px;text-align:center}
+.pbody p{font-size:clamp(13px,3.8vw,15.5px);line-height:1.6;font-weight:600;color:var(--tx)}
+.pclose{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:14px 32px;border:0;border-radius:99px;background:var(--g);color:#fff;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 0 0 5px rgba(255,255,255,.9),0 14px 26px -8px rgba(37,99,235,.9)}
+
+/* order / detail view */
+#orderView{padding-left:10px;padding-right:10px;padding-bottom:120px}
+.pv-hero{margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:linear-gradient(135deg,#fff,#e8f0ff);border:1px solid var(--bd);box-shadow:0 10px 26px -14px rgba(37,99,235,.45)}
+.pv-img{width:66px;height:66px;border-radius:15px;border:1px solid var(--bd);background:#fff;padding:4px;flex-shrink:0}
+.pv-img .thumb{width:100%;height:100%;border-radius:11px;aspect-ratio:auto}
+.pv-info h1{font-size:18px;font-weight:800;letter-spacing:-.4px}
+.pv-pill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 10px;border-radius:99px;background:#e8f0ff;border:1px solid #c9daff;color:var(--v);font-size:11.5px;font-weight:700}
+.pv-back{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:#fff;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer;font-family:inherit}
+.pv-back svg{font-size:15px;transform:rotate(180deg)}
+.pv-box{margin-top:12px;border-radius:16px;background:#fff;border:1px solid var(--bd);box-shadow:0 6px 20px -14px rgba(20,40,90,.35);overflow:hidden}
+.pv-head{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--bd)}
+.pv-head .n{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex-shrink:0}
+.pv-head h2{font-size:16px;font-weight:800}
+.pv-body{padding:11px}
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;text-align:center;cursor:pointer;font-family:inherit;color:var(--tx)}
+.pk span{font-size:13.5px;font-weight:700;color:#0f1f4d}
+.pk b{font-size:13px;font-weight:800;color:var(--v)}
+.pk.on{border-color:var(--v);background:linear-gradient(160deg,#eff5ff,#fff);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.pk.on:after{content:"✓";position:absolute;top:-7px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--g);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.lbl{display:block;margin:0 0 7px;font-size:13.5px;font-weight:700}
+.inp{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #bcd0fb;background:#fff;font-size:14px;font-family:inherit;color:var(--tx);outline:none}
+.inp:focus{border-color:var(--v);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;margin-top:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 10px 22px -10px rgba(37,99,235,.85)}
+.po-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.po{position:relative;display:flex;flex-direction:column;border-radius:15px;border:1.5px solid var(--bd);background:#fff;overflow:hidden;cursor:pointer;font-family:inherit;text-align:left;color:var(--tx)}
+.po .pbx{position:relative;width:100%;aspect-ratio:1.9/1;background:#fff;overflow:hidden}
+.po .pbx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.po .pft{padding:8px 11px;background:#d3d8e4;font-size:13px;font-weight:700;color:#475569}
+.po.on{border-color:var(--v2)}
+.po.on .pft{background:#dbe7ff;color:#1d4ed8}
+.hint{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--mu)}
+.hint b{color:var(--v);font-size:14px;margin:0 3px}
+.hint.warnx{margin-top:8px;color:#f59e42;font-weight:700;font-size:14px}
+.rl{list-style:none;display:grid;gap:9px}
+.rl li{position:relative;padding-left:18px;font-size:13px;line-height:1.75;color:var(--mu)}
+.rl li:before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--v2)}
+
+/* drawer */
+.acc{position:fixed;inset:0;z-index:44;background:rgba(10,22,55,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.acc.show{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.acc-in{position:absolute;top:0;right:0;bottom:0;width:64%;max-width:340px;display:flex;flex-direction:column;background:#fff;box-shadow:-12px 0 36px -10px rgba(10,22,55,.35);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,1,.3,1);overflow-y:auto;padding-bottom:100px}
+.acc.show .acc-in{transform:none}
+.acc-top{display:flex;flex-direction:column;align-items:center;padding:14px 12px;background:#fff;border-bottom:1px solid var(--bd)}
+.acc-user{display:flex;align-items:center;gap:10px;width:100%}
+.acc-av{width:52px;height:52px;border-radius:14px;padding:2.5px;background:var(--g);flex-shrink:0}
+.acc-av div{width:100%;height:100%;border-radius:11.5px;overflow:hidden;background:#eff6ff;display:grid;place-items:center;color:var(--v);font-size:24px}
+.acc-nm{min-width:0;flex:1}
+.acc-nm b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-nm span{display:block;margin-top:2px;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-lo{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 18px;border:0;border-radius:10px;background:var(--g);color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.acc-list{background:#fff;border-bottom:1px solid var(--bd)}
+.acc-it{display:flex;align-items:center;gap:13px;padding:14px;font-size:14.5px;font-weight:700;color:var(--tx)}
+.acc-it svg{font-size:22px;color:#1e293b;flex-shrink:0}
+.acc-sup{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:11px 26px;border-radius:12px;background:var(--g);color:#fff;font-size:14.5px;font-weight:700}
+
+/* auth modal */
+#ffxAuthLayer{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,20,48,.62);backdrop-filter:blur(5px)}
+#ffxAuthLayer.show{display:flex}
+#ffxAuthBox{width:min(100%,430px);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 25px 70px #07152f66;color:#172554}
+#ffxAuthBox h2{font-size:22px;margin:0 0 7px}
+#ffxAuthBox .sub{font-size:13px;color:#64748b;margin-bottom:14px}
+#ffxAuthBox label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+#ffxAuthBox input{width:100%;padding:13px;border:1px solid #dbe3f0;border-radius:11px;font-size:15px}
+#ffxAuthBox .auth-tabs{display:flex;gap:8px;margin:14px 0}
+#ffxAuthBox .auth-tabs button,#ffxAuthBox .auth-submit{border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}
+#ffxAuthBox .auth-tabs button{flex:1;background:#eff6ff;color:#1d4ed8}
+#ffxAuthBox .auth-tabs button.active,#ffxAuthBox .auth-submit{background:#2563eb;color:#fff}
+#ffxAuthBox .auth-submit{width:100%;margin-top:16px}
+#ffxAuthBox .auth-close{float:right;border:0;background:#eff6ff;color:#1d4ed8;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+#ffxAuthMsg{font-size:13px;margin-top:12px;color:#dc2626}
+#ffxAuthMsg.ok{color:#15803d}
+#ffxAuthBox .auth-hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:120;max-width:calc(100% - 40px);padding:10px 14px;border-radius:14px;background:#0f172a;color:#fff;font-size:13px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6h6v6"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 10h6M7 14h3"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 2-2 3-5 3h-1.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="wal" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path d="M21.5 3.2 2.7 10.6c-1 .4-1 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.2-.5-1.8-1.2-1.5zM8.4 13l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2z"/></symbol>
+<symbol id="grp" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><circle cx="5.5" cy="9.5" r="2.3"/><circle cx="18.5" cy="9.5" r="2.3"/><path d="M12 12.5c-3 0-5.5 1.7-5.5 4V19h11v-2.5c0-2.3-2.5-4-5.5-4z"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="a-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="a-mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="a-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+<symbol id="a-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/></symbol>
+<symbol id="a-addm" viewBox="0 0 24 24"><path d="M5 2v6M2 5h6"/><path d="M5 11v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-6"/><rect x="12" y="13" width="5" height="4" rx="1"/></symbol>
+<symbol id="a-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+<symbol id="a-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#"><img id="siteLogoImg" src="logo.jpg" alt="Brand Logo"></a>
+    <div class="hr">
+      <a class="wallet" href="#addmoney" id="headerWalletBtn"><svg class="i"><use href="#wal"/></svg><span id="walletAmt">0</span>৳</a>
+      <a class="avatar" href="#account" id="avBtn" aria-label="Profile"><div class="av-inner" id="headerAv"><svg class="i"><use href="#user"/></svg></div></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="homeView">
+  <section class="hero" id="heroSlider">
+    <div class="track" id="track">
+      <div class="slide"><img id="banner1Img" src="banner-1.jpg" alt="Banner 1" draggable="false"></div>
+      <div class="slide"><img id="banner2Img" src="banner-2.jpg" alt="Banner 2" draggable="false"></div>
+      <div class="slide"><img id="banner3Img" src="banner-3.jpg" alt="Banner 3" draggable="false"></div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <div class="quick">
+    <a class="q" id="quickBtn1" href="#"><span class="ic"><svg class="f"><use href="#tg"/></svg></span><b id="quickLabel1">Channel</b></a>
+    <a class="q" id="quickBtn2" href="#"><span class="ic"><svg class="f"><use href="#grp"/></svg></span><b id="quickLabel2">Community</b></a>
+    <a class="q" id="quickBtn3" href="#"><span class="ic"><svg class="f"><use href="#yt"/></svg></span><b id="quickLabel3">Updates</b></a>
+  </div>
+
+  <div class="sec"><h2 id="sectionHeading"><em>FEATURED SERVICES</em></h2></div>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<!-- DYNAMIC SERVICE ORDER VIEW -->
+<main class="wrap" id="orderView" hidden>
+  <button class="pv-back" type="button" id="orderBack"><svg class="i"><use href="#arr"/></svg>Back</button>
+
+  <section class="pv-hero">
+    <div class="pv-img"><div class="thumb ph"><img id="ovImg" src="service-1.jpg" alt=""></div></div>
+    <div class="pv-info">
+      <h1 id="ovTitle">Service</h1>
+      <span class="pv-pill"><svg class="i"><use href="#bolt"/></svg><span id="ovBadge">Instant Delivery</span></span>
+    </div>
+  </section>
+
+  <section class="pv-box">
+    <div class="pv-head"><span class="n">1</span><h2>Select Package</h2></div>
+    <div class="pv-body">
+      <div class="pk-grid" id="pkGrid"></div>
+    </div>
+  </section>
+
+  <section class="pv-box">
+    <div class="pv-head"><span class="n">2</span><h2>Account / Target Details</h2></div>
+    <div class="pv-body">
+      <label class="lbl" id="targetLabel" for="targetInp">ইউজার আইডি / অ্যাকাউন্ট নম্বর দিন</label>
+      <input class="inp" id="targetInp" type="text" autocomplete="off" placeholder="এখানে আইডি বা নম্বর লিখুন">
+    </div>
+  </section>
+
+  <section class="pv-box">
+    <div class="pv-head"><span class="n">3</span><h2>Payment Method</h2></div>
+    <div class="pv-body">
+      <div class="po-grid" id="poGrid">
+        <div role="button" tabindex="0" class="po on" data-pay="Wallet Pay">
+          <div class="pbx"><img id="payImg1" src="wallet.jpg" alt=""></div>
+          <div class="pft">Wallet Pay</div>
+        </div>
+        <div role="button" tabindex="0" class="po" data-pay="Instant Pay">
+          <div class="pbx"><img id="payImg2" src="instant.jpg" alt=""></div>
+          <div class="pft">Instant Pay</div>
+        </div>
+      </div>
+
+      <p class="hint"><svg class="i"><use href="#info"/></svg><span>প্রয়োজনীয় পরিমাণ: <b id="needAmt">0</b> টাকা।</span></p>
+      <p class="hint warnx" id="loginWarn"><svg class="i"><use href="#info"/></svg><span>Please Login To Continue</span></p>
+      <button class="btn" type="button" id="buyBtn">Login</button>
+    </div>
+  </section>
+
+  <section class="pv-box">
+    <div class="pv-head"><h2>Guidelines</h2></div>
+    <div class="pv-body">
+      <ul class="rl" id="rulesList"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<footer id="siteFooter">
+  <div class="wrap">
+    <div class="chips">
+      <span><svg class="i"><use href="#bolt"/></svg>দ্রুত</span>
+      <span><svg class="i"><use href="#shield"/></svg>নিরাপদ</span>
+      <span><svg class="i"><use href="#chk"/></svg>নির্ভরযোগ্য</span>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="ni"><svg class="i"><use href="#info"/></svg></span><div><b>নোটিশ:</b><p id="noticeBody">যেকোনো অর্ডার-সংক্রান্ত তথ্যের জন্য সাপোর্টে যোগাযোগ করুন।</p></div></div>
+      <div class="note warn2"><span class="ni"><svg class="i"><use href="#warn"/></svg></span><div><b>সতর্কতা:</b><p id="warnBody">অর্ডার করার আগে সঠিক তথ্য যাচাই করে নিন।</p></div></div>
+    </div>
+    <h2>Contact Us</h2>
+    <a class="help" id="footerSupportLink" href="#">
+      <span class="ti"><svg class="f"><use href="#tg"/></svg></span>
+      <span><b id="supportTitle">HelpLine</b><p><svg class="i"><use href="#clock"/></svg><span id="supportHours">সকাল ৮টা থেকে রাত ১২টা</span></p></span>
+      <span class="go"><svg class="i"><use href="#arr"/></svg></span>
+    </a>
+    <section class="dl">
+      <div class="pi"><svg class="i"><use href="#phone"/></svg></div>
+      <h3 id="appSectionTitle">DOWNLOAD OUR MOBILE APP</h3>
+      <a class="play" id="appPlayBtn" href="#">
+        <svg viewBox="0 0 108 120"><path fill="#00c3ff" d="M0 8L64 60 0 112z"/><path fill="#00e676" d="M6 2L92 50 64 60z"/><path fill="#ffc400" d="M92 50L108 60 92 70 64 60z"/><path fill="#ff3d54" d="M6 118L92 70 64 60z"/></svg>
+        <span><small>GET IT ON</small><b>Google Play</b></span>
+      </a>
+    </section>
+    <p class="copy">© <span id="footerBrand">Digital Service Store</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="fab" id="fab">
+  <div class="menu">
+    <a id="fabLink1" href="#">Support<span style="background:#1e88e5"><svg class="f"><use href="#tg"/></svg></span></a>
+    <a id="fabLink2" href="#">Community<span style="background:var(--v2)"><svg class="f"><use href="#grp"/></svg></span></a>
+    <a id="fabLink3" href="#">Updates<span style="background:#e53935"><svg class="f"><use href="#yt"/></svg></span></a>
+  </div>
+  <button class="fb" id="fb" aria-label="Support"><svg class="i h"><use href="#head"/></svg><svg class="i x"><use href="#x"/></svg></button>
+</div>
+
+<nav class="nav">
+  <a class="on" href="#"><svg class="i"><use href="#home"/></svg>Home</a>
+  <a href="#orders"><svg class="i"><use href="#bag"/></svg>My Orders</a>
+  <a class="add" href="#addmoney"><i><svg class="i"><use href="#plus"/></svg></i>Add Money</a>
+  <a href="#codes"><svg class="i"><use href="#card"/></svg>My Codes</a>
+  <a href="#account"><svg class="i"><use href="#user"/></svg>My Account</a>
+</nav>
+
+<aside class="acc" id="accPanel" aria-hidden="true">
+  <div class="acc-in">
+    <div class="acc-top">
+      <div class="acc-user">
+        <div class="acc-av"><div id="accAv"><svg class="i"><use href="#user"/></svg></div></div>
+        <div class="acc-nm"><b id="accName">Hi, Guest</b><span id="accMail">লগইন করে অর্ডার করুন</span></div>
+      </div>
+      <button class="acc-lo" type="button" id="accLo"><svg class="i"><use href="#a-in"/></svg><span>Login</span></button>
+    </div>
+    <nav class="acc-list">
+      <a class="acc-it on" href="#account"><svg class="i"><use href="#a-home"/></svg>My Account</a>
+      <a class="acc-it" href="#orders"><svg class="i"><use href="#a-mark"/></svg>My Orders</a>
+      <a class="acc-it" href="#codes"><svg class="i"><use href="#a-grid"/></svg>My Codes</a>
+      <a class="acc-it" href="#transaction"><svg class="i"><use href="#a-list"/></svg>My Transaction</a>
+      <a class="acc-it" href="#addmoney"><svg class="i"><use href="#a-addm"/></svg>Add Money</a>
+    </nav>
+    <a class="acc-sup" id="drawerSupportLink" href="#"><svg class="i"><use href="#head"/></svg>Support</a>
+  </div>
+</aside>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true">
+  <div class="pbox">
+    <div class="pimg ph"><img id="popImg" src="notice.jpg" alt="Notice"></div>
+    <div class="pbody"><p id="popText">স্বাগতম! প্যানেল থেকে সবকিছু কাস্টমাইজ করতে পারবেন।</p></div>
+    <button class="pclose" id="pclose"><svg class="i"><use href="#x"/></svg>CLOSE</button>
+  </div>
+</div>
+
+<div id="ffxAuthLayer" aria-hidden="true">
+  <section id="ffxAuthBox" role="dialog" aria-modal="true">
+    <button type="button" class="auth-close" id="ffxAuthClose" aria-label="Close">×</button>
+    <h2>আপনার অ্যাকাউন্ট</h2>
+    <p class="sub">Login অথবা নতুন User Account তৈরি করুন</p>
+    <div class="auth-tabs">
+      <button type="button" id="ffxLoginTab" class="active">Login</button>
+      <button type="button" id="ffxRegisterTab">Register</button>
+    </div>
+    <form id="ffxLoginForm">
+      <label>ইমেইল</label><input id="ffxLoginEmail" type="email" required autocomplete="username">
+      <label>পাসওয়ার্ড</label><input id="ffxLoginPassword" type="password" required autocomplete="current-password">
+      <button class="auth-submit" type="submit">Login</button>
+    </form>
+    <form id="ffxRegisterForm" class="auth-hidden">
+      <label>আপনার নাম</label><input id="ffxRegisterName" required maxlength="60">
+      <label>ইমেইল</label><input id="ffxRegisterEmail" type="email" required autocomplete="email">
+      <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="ffxRegisterPassword" type="password" minlength="6" required autocomplete="new-password">
+      <button class="auth-submit" type="submit">Create Account</button>
+    </form>
+    <div id="ffxAuthMsg"></div>
+  </section>
+</div>
+
+<script>
+const DEFAULT_PORTAL_DATA = {
+  websiteName: "Digital Service Store",
+  sectionHeading: "FEATURED SERVICES",
+  badgeText: "দ্রুত ডেলিভারি",
+  inputLabel: "আপনার আইডি বা অ্যাকাউন্ট নম্বর দিন",
+  inputPlaceholder: "এখানে আইডি বা নম্বর লিখুন",
+  logoUrl: "logo.jpg",
+  banner1Url: "banner-1.jpg",
+  banner2Url: "banner-2.jpg",
+  banner3Url: "banner-3.jpg",
+  popupImageUrl: "notice.jpg",
+  popupText: "সবকিছু অ্যাডমিন প্যানেল থেকে কাস্টমাইজ ও সেভ করতে পারবেন।",
+  noticeText: "যেকোনো অর্ডার-সংক্রান্ত সমস্যার জন্য সাপোর্টে মেসেজ দিন।",
+  warningText: "সঠিক তথ্য দিয়ে অর্ডার করুন; ভুল তথ্যের জন্য কর্তৃপক্ষ দায়ী নয়।",
+  supportTitle: "HelpLine",
+  supportHours: "সকাল ৮টা থেকে রাত ১২টা",
+  supportLink: "#",
+  quickLinks: [
+    { label: "Channel", url: "#" },
+    { label: "Community", url: "#" },
+    { label: "Updates", url: "#" }
+  ],
+  appSectionTitle: "DOWNLOAD OUR MOBILE APP",
+  appDownloadUrl: "#",
+  paymentOptions: [
+    { name: "Wallet Pay", img: "wallet.jpg" },
+    { name: "Instant Pay", img: "instant.jpg" }
+  ],
+  rules: [
+    "সঠিক আইডি বা নম্বর লিখে অর্ডার সাবমিট করুন।",
+    "অর্ডার সম্পন্ন হতে সাধারণত কয়েক মিনিট সময় লাগতে পারে।",
+    "যেকোনো সহায়তার জন্য নির্ধারিত সাপোর্ট চ্যানেলে যোগাযোগ করুন।"
+  ],
+  cards: [
+    {
+      id: "svc-1",
+      title: "Service Pack 01",
+      img: "service-1.jpg",
+      packages: [
+        { name: "Starter Plan", price: 50 },
+        { name: "Standard Plan", price: 120 },
+        { name: "Pro Plan", price: 250 },
+        { name: "Ultimate Plan", price: 500 }
+      ]
+    },
+    {
+      id: "svc-2",
+      title: "Service Pack 02",
+      img: "service-2.jpg",
+      packages: [
+        { name: "Basic Unit", price: 30 },
+        { name: "Plus Unit", price: 85 },
+        { name: "Mega Unit", price: 190 },
+        { name: "Max Unit", price: 380 }
+      ]
+    },
+    {
+      id: "svc-3",
+      title: "Service Pack 03",
+      img: "service-3.jpg",
+      packages: [
+        { name: "7-Day Pass", price: 150 },
+        { name: "30-Day Pass", price: 650 }
+      ]
+    },
+    {
+      id: "svc-4",
+      title: "Service Pack 04",
+      img: "service-4.jpg",
+      packages: [
+        { name: "Lite Pack A", price: 40 },
+        { name: "Lite Pack B", price: 95 }
+      ]
+    },
+    {
+      id: "svc-5",
+      title: "Service Pack 05",
+      img: "service-5.jpg",
+      packages: [
+        { name: "Tier 1", price: 110 },
+        { name: "Tier 2", price: 220 }
+      ]
+    },
+    {
+      id: "svc-6",
+      title: "Service Pack 06",
+      img: "service-6.jpg",
+      packages: [
+        { name: "Standard Access", price: 140 },
+        { name: "Extended Access", price: 420 }
+      ]
+    }
+  ]
+};
+
+window.PORTAL_CONFIG = JSON.parse(JSON.stringify(DEFAULT_PORTAL_DATA));
+let activeCard = null;
+let selectedPkg = { name: "", price: 0 };
+let selectedPay = "Wallet Pay";
+let isLoggedIn = false;
+
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+function cleanUrl(u) {
+  if (!u || u === "#") return "#";
+  if (/^https?:\/\//i.test(u) || u.startsWith("#")) return u;
+  return "https://" + u;
+}
+
+function renderPortal(cfg) {
+  window.PORTAL_CONFIG = Object.assign({}, DEFAULT_PORTAL_DATA, cfg || {});
+  const d = window.PORTAL_CONFIG;
+
+  document.title = d.websiteName || "Digital Service Store";
+  document.getElementById("footerBrand").textContent = d.websiteName || "Digital Service Store";
+  document.getElementById("sectionHeading").innerHTML = "<em>" + (d.sectionHeading || "FEATURED SERVICES") + "</em>";
+  document.getElementById("ovBadge").textContent = d.badgeText || "দ্রুত ডেলিভারি";
+  document.getElementById("targetLabel").textContent = d.inputLabel || "আইডি বা নম্বর দিন";
+  document.getElementById("targetInp").placeholder = d.inputPlaceholder || "এখানে লিখুন";
+
+  if (d.logoUrl) document.getElementById("siteLogoImg").src = d.logoUrl;
+  if (d.banner1Url) document.getElementById("banner1Img").src = d.banner1Url;
+  if (d.banner2Url) document.getElementById("banner2Img").src = d.banner2Url;
+  if (d.banner3Url) document.getElementById("banner3Img").src = d.banner3Url;
+  if (d.popupImageUrl) document.getElementById("popImg").src = d.popupImageUrl;
+
+  document.getElementById("popText").textContent = d.popupText || "";
+  document.getElementById("noticeBody").textContent = d.noticeText || "";
+  document.getElementById("warnBody").textContent = d.warningText || "";
+  document.getElementById("supportTitle").textContent = d.supportTitle || "HelpLine";
+  document.getElementById("supportHours").textContent = d.supportHours || "";
+  document.getElementById("appSectionTitle").textContent = d.appSectionTitle || "DOWNLOAD OUR MOBILE APP";
+
+  const supUrl = cleanUrl(d.supportLink);
+  ["footerSupportLink", "drawerSupportLink"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.href = supUrl; if (supUrl !== "#") el.target = "_blank"; }
+  });
+
+  const appUrl = cleanUrl(d.appDownloadUrl);
+  const playBtn = document.getElementById("appPlayBtn");
+  if (playBtn) { playBtn.href = appUrl; if (appUrl !== "#") playBtn.target = "_blank"; }
+
+  const qLinks = Array.isArray(d.quickLinks) ? d.quickLinks : DEFAULT_PORTAL_DATA.quickLinks;
+  for (let i = 0; i < 3; i++) {
+    const item = qLinks[i] || { label: "Link", url: "#" };
+    const qBtn = document.getElementById("quickBtn" + (i + 1));
+    const qLbl = document.getElementById("quickLabel" + (i + 1));
+    const fabL = document.getElementById("fabLink" + (i + 1));
+    const u = cleanUrl(item.url);
+    if (qLbl) qLbl.textContent = item.label || "Link";
+    if (qBtn) { qBtn.href = u; if (u !== "#") qBtn.target = "_blank"; }
+    if (fabL) {
+      fabL.firstChild.textContent = item.label || "Link";
+      fabL.href = u;
+      if (u !== "#") fabL.target = "_blank";
+    }
+  }
+
+  const rulesList = document.getElementById("rulesList");
+  rulesList.innerHTML = "";
+  (Array.isArray(d.rules) ? d.rules : DEFAULT_PORTAL_DATA.rules).forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = r;
+    rulesList.appendChild(li);
+  });
+
+  const poGrid = document.getElementById("poGrid");
+  const pays = Array.isArray(d.paymentOptions) && d.paymentOptions.length ? d.paymentOptions : DEFAULT_PORTAL_DATA.paymentOptions;
+  poGrid.innerHTML = "";
+  pays.forEach((p, idx) => {
+    const div = document.createElement("div");
+    div.className = "po" + (idx === 0 ? " on" : "");
+    div.dataset.pay = p.name || ("Option " + (idx + 1));
+    div.innerHTML = `<div class="pbx">${p.img ? `<img src="${p.img}" alt="">` : ""}</div><div class="pft">${p.name || ("Option " + (idx + 1))}</div>`;
+    div.onclick = () => {
+      poGrid.querySelectorAll(".po").forEach(x => x.classList.remove("on"));
+      div.classList.add("on");
+      selectedPay = div.dataset.pay;
+    };
+    poGrid.appendChild(div);
+  });
+  selectedPay = (pays[0] && pays[0].name) || "Wallet Pay";
+
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  const cards = Array.isArray(d.cards) ? d.cards : [];
+  cards.forEach((c, idx) => {
+    const cardEl = document.createElement("div");
+    cardEl.className = "card";
+    cardEl.innerHTML = `<div class="thumb ph"><img src="${c.img || "service-1.jpg"}" alt="${c.title || ""}" loading="lazy"></div><p>${c.title || ("Service " + (idx + 1))}</p>`;
+    cardEl.onclick = () => openOrderView(c);
+    grid.appendChild(cardEl);
+  });
+}
+
+function openOrderView(card) {
+  activeCard = card;
+  selectedPkg = { name: "", price: 0 };
+  document.getElementById("needAmt").textContent = "0";
+  document.getElementById("targetInp").value = "";
+  document.getElementById("ovTitle").textContent = card.title || "Service";
+  document.getElementById("ovImg").src = card.img || "service-1.jpg";
+
+  const pkGrid = document.getElementById("pkGrid");
+  pkGrid.innerHTML = "";
+  const pkgs = Array.isArray(card.packages) ? card.packages : [];
+  pkgs.forEach(pk => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pk";
+    btn.innerHTML = `<span>${pk.name}</span><b>BDT ${pk.price}</b>`;
+    btn.onclick = () => {
+      pkGrid.querySelectorAll(".pk").forEach(x => x.classList.remove("on"));
+      btn.classList.add("on");
+      selectedPkg = { name: pk.name, price: Number(pk.price || 0) };
+      document.getElementById("needAmt").textContent = selectedPkg.price;
+    };
+    pkGrid.appendChild(btn);
+  });
+
+  updateOrderButton();
+  document.getElementById("homeView").hidden = true;
+  document.getElementById("siteFooter").hidden = true;
+  document.getElementById("orderView").hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function closeOrderView() {
+  document.getElementById("orderView").hidden = true;
+  document.getElementById("homeView").hidden = false;
+  document.getElementById("siteFooter").hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function updateOrderButton() {
+  const warn = document.getElementById("loginWarn");
+  const buyBtn = document.getElementById("buyBtn");
+  if (isLoggedIn) {
+    warn.style.display = "none";
+    buyBtn.textContent = "অর্ডার করুন";
+  } else {
+    warn.style.display = "flex";
+    buyBtn.textContent = "Login";
+  }
+}
+
+document.getElementById("orderBack").onclick = closeOrderView;
+document.getElementById("buyBtn").onclick = async () => {
+  if (!isLoggedIn) {
+    document.getElementById("ffxAuthLayer").classList.add("show");
+    return;
+  }
+  const val = document.getElementById("targetInp").value.trim();
+  if (!selectedPkg.name) { toast("আগে একটি প্যাকেজ সিলেক্ট করুন"); return; }
+  if (!val) { toast("প্রয়োজনীয় তথ্য দিন"); return; }
+  const user = window.FFX_USER;
+  if (!user || !activeCard || typeof window.FFX_CREATE_ORDER !== "function") { toast("অর্ডার সার্ভিস প্রস্তুত নয়। পেজ রিফ্রেশ করুন।"); return; }
+  const order = {
+    uid: user.uid,
+    customerName: user.displayName || "Customer",
+    email: user.email || "",
+    serviceId: activeCard.id || "",
+    serviceName: activeCard.title || "Service",
+    packageName: selectedPkg.name,
+    amount: Number(selectedPkg.price),
+    paymentMethod: selectedPay,
+    targetInfo: val,
+    status: "Pending",
+    createdAt: Date.now()
+  };
+  const btn = document.getElementById("buyBtn");
+  btn.disabled = true;
+  btn.textContent = "অর্ডার জমা হচ্ছে...";
+  try {
+    const orderKey = await window.FFX_CREATE_ORDER(order);
+    toast("অর্ডার রিকোয়েস্ট জমা হয়েছে। রেফারেন্স: " + orderKey.slice(-6));
+    document.getElementById("targetInp").value = "";
+  } catch (err) {
+    toast("অর্ডার জমা হয়নি: " + (err.message || "আবার চেষ্টা করুন"));
+  } finally {
+    btn.disabled = false;
+    updateOrderButton();
+  }
+};
+
+window.addEventListener("ffx-auth-changed", e => {
+  isLoggedIn = !!(e.detail && e.detail.uid);
+  updateOrderButton();
+});
+window.addEventListener("ffx-wallet-changed", () => {
+  document.getElementById("walletAmt").textContent = Number(window.FFX_WALLET_BALANCE || 0);
+});
+
+(function initSlider(){
+  const track = document.getElementById("track");
+  const hero = document.getElementById("heroSlider");
+  const dots = [].slice.call(document.querySelectorAll("#dots i"));
+  if (!track || !hero || dots.length < 2) return;
+  const slides = [].slice.call(track.children);
+  const count = slides.length;
+  track.appendChild(slides[0].cloneNode(true));
+  track.insertBefore(slides[count - 1].cloneNode(true), track.firstChild);
+
+  let idx = 1, busy = false, timer = null;
+  const w = () => hero.offsetWidth || 1;
+  const setPos = (i, anim) => {
+    track.style.transition = anim ? "transform .5s cubic-bezier(.25,1,.5,1)" : "none";
+    track.style.transform = `translate3d(-${i * w()}px,0,0)`;
+    if (!anim) void track.offsetWidth;
+    idx = i;
+    const dIdx = i === 0 ? count - 1 : (i === count + 1 ? 0 : i - 1);
+    dots.forEach((d, k) => d.classList.toggle("on", k === dIdx));
+  };
+  track.addEventListener("transitionend", () => {
+    if (idx === count + 1) setPos(1, false);
+    else if (idx === 0) setPos(count, false);
+    busy = false;
+  });
+  const go = n => { if (!busy) { busy = true; setPos(n, true); } };
+  dots.forEach((d, k) => d.onclick = () => go(k + 1));
+  window.addEventListener("resize", () => setPos(idx, false));
+  setPos(1, false);
+  timer = setInterval(() => go(idx + 1), 4000);
+})();
+
+(function initUI(){
+  const pop = document.getElementById("pop");
+  setTimeout(() => { pop.classList.add("show"); document.body.style.overflow = "hidden"; }, 450);
+  const closePop = () => { pop.classList.remove("show"); document.body.style.overflow = ""; };
+  document.getElementById("pclose").onclick = closePop;
+  pop.onclick = e => { if (e.target === pop) closePop(); };
+
+  document.getElementById("fb").onclick = () => document.getElementById("fab").classList.toggle("open");
+
+  const panel = document.getElementById("accPanel");
+  const openAcc = () => { panel.classList.add("show"); document.body.style.overflow = "hidden"; };
+  const closeAcc = () => { panel.classList.remove("show"); document.body.style.overflow = ""; };
+  document.getElementById("avBtn").onclick = e => { e.preventDefault(); panel.classList.contains("show") ? closeAcc() : openAcc(); };
+  panel.onclick = e => { if (e.target === panel) closeAcc(); };
+  const navLinks = document.querySelectorAll("nav.nav a");
+  if (navLinks[0]) navLinks[0].onclick = e => { e.preventDefault(); closeAcc(); closeOrderView(); };
+  if (navLinks[4]) navLinks[4].onclick = e => { e.preventDefault(); openAcc(); };
+})();
+
+renderPortal(DEFAULT_PORTAL_DATA);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getDatabase, ref, set, get, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBOlzlEXNDb2RnUpN1zV5afkLifHEUfEmQ",
+  authDomain: "bdt879.firebaseapp.com",
+  databaseURL: "https://bdt879-default-rtdb.firebaseio.com",
+  projectId: "bdt879",
+  storageBucket: "bdt879.firebasestorage.app",
+  messagingSenderId: "357687869003",
+  appId: "1:357687869003:web:bc426d2805115bdc6757ce",
+  measurementId: "G-1VJQTQ9K1B"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+window.FFX_CREATE_ORDER = async order => {
+  const orderRef = push(ref(db, "orders/" + order.uid));
+  await set(orderRef, order);
+  return orderRef.key;
+};
+const $ = id => document.getElementById(id);
+const layer = $("ffxAuthLayer");
+
+onValue(ref(db, "siteContent"), snap => {
+  if (snap.exists()) renderPortal(snap.val());
+}, () => {});
+
+function showMsg(m, ok = false) {
+  $("ffxAuthMsg").textContent = m;
+  $("ffxAuthMsg").className = ok ? "ok" : "";
+}
+function switchTab(tab) {
+  const isLogin = tab === "login";
+  $("ffxLoginForm").classList.toggle("auth-hidden", !isLogin);
+  $("ffxRegisterForm").classList.toggle("auth-hidden", isLogin);
+  $("ffxLoginTab").classList.toggle("active", isLogin);
+  $("ffxRegisterTab").classList.toggle("active", !isLogin);
+  showMsg("");
+}
+$("ffxLoginTab").onclick = () => switchTab("login");
+$("ffxRegisterTab").onclick = () => switchTab("register");
+$("ffxAuthClose").onclick = () => layer.classList.remove("show");
+layer.onclick = e => { if (e.target === layer) layer.classList.remove("show"); };
+
+$("accLo").onclick = async e => {
+  e.preventDefault();
+  if (auth.currentUser) await signOut(auth);
+  else { switchTab("login"); layer.classList.add("show"); }
+};
+
+$("ffxLoginForm").onsubmit = async e => {
+  e.preventDefault();
+  showMsg("Login হচ্ছে...");
+  try {
+    await signInWithEmailAndPassword(auth, $("ffxLoginEmail").value.trim(), $("ffxLoginPassword").value);
+    layer.classList.remove("show");
+    $("ffxLoginForm").reset();
+  } catch (err) { showMsg(err.message); }
+};
+
+$("ffxRegisterForm").onsubmit = async e => {
+  e.preventDefault();
+  showMsg("অ্যাকাউন্ট তৈরি হচ্ছে...");
+  const name = $("ffxRegisterName").value.trim();
+  const email = $("ffxRegisterEmail").value.trim();
+  const password = $("ffxRegisterPassword").value;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(cred.user, { displayName: name });
+    await set(ref(db, "users/" + cred.user.uid), { uid: cred.user.uid, name, email, walletBalance: 0 });
+    layer.classList.remove("show");
+    $("ffxRegisterForm").reset();
+  } catch (err) { showMsg(err.message); }
+};
+
+onAuthStateChanged(auth, async user => {
+  const loggedIn = !!user;
+  window.FFX_USER = user ? { uid: user.uid, name: user.displayName || "User", email: user.email || "" } : null;
+  const name = user ? (user.displayName || "User") : "Guest";
+  $("accName").textContent = loggedIn ? "Hi, " + name : "Hi, Guest";
+  $("accMail").textContent = loggedIn ? (user.email || "") : "লগইন করে অর্ডার করুন";
+  $("accLo").querySelector("span").textContent = loggedIn ? "Logout" : "Login";
+  window.FFX_WALLET_BALANCE = 0;
+  if (user) {
+    try {
+      const snap = await get(ref(db, "users/" + user.uid));
+      if (snap.exists()) window.FFX_WALLET_BALANCE = Number(snap.val().walletBalance || 0);
+      else await set(ref(db, "users/" + user.uid), { uid: user.uid, name, email: user.email || "", walletBalance: 0 });
+    } catch (_) {}
+  }
+  window.dispatchEvent(new CustomEvent("ffx-auth-changed", { detail: window.FFX_USER }));
+  window.dispatchEvent(new CustomEvent("ffx-wallet-changed"));
+});
+</script>
+</body>
+</html>
